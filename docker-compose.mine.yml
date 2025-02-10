@@ -3,16 +3,19 @@ version: "3"
 services:
   netalertx:
     privileged: true
-    image: "jokobsk/netalertx:latest"
+    image: "jokobsk/netalertx-dev:latest"
     container_name: netalertx
     network_mode: host
     restart: unless-stopped
     volumes:
       - ${APP_DATA_LOCATION}/netalertx/config:/app/config
       - ${APP_DATA_LOCATION}/netalertx/db:/app/db
-      - ${LOGS_LOCATION}:/app/front/log
-      - type: tmpfs
-        target: /app/api
+      - ${LOGS_LOCATION}:/app/log
+      # (API: OPTION 1) use for performance
+      # - type: tmpfs
+      #   target: /app/api
+      # (API: OPTION 2) use when debugging issues
+      - ${DEV_LOCATION}/api:/app/api
     environment:
       - TZ=${TZ}
       - PORT=${PORT}
